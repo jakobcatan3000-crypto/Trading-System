@@ -1,0 +1,4 @@
+- Implementierung von Data analysis 
+- Simulationen 
+- Zukunftsprognossen
+- API einbingund 
