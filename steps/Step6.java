@@ -359,7 +359,7 @@ public class Step6 extends BaseStep {
         JCheckBox enableCheck = new JCheckBox(title);
         styleCheckBox(enableCheck);
         enableCheck.setFont(new Font("Arial", Font.BOLD, 12));
-        enableCheck.setSelected(true); // Default aktiv
+        enableCheck.setSelected(false); // Default aktiv
         
         ruleCheckboxes[index] = enableCheck;
         

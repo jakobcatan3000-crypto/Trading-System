@@ -14,6 +14,9 @@ public class Step1 extends BaseStep {
     private JComboBox<String> assetComboBox;
     private JComboBox<String> sessionComboBox;
 
+    // NEW: News dropdown
+    private JComboBox<String> newsComboBox;
+
     private JSlider emotionalStateSlider;
     private JLabel emotionalStateValueLabel;
 
@@ -78,6 +81,25 @@ public class Step1 extends BaseStep {
         contentPanel.add(sessionPanel);
         contentPanel.add(Box.createVerticalStrut(15));
 
+        // ===== NEWS PANEL (NEW) =====
+        JPanel newsPanel = createStyledPanel("News");
+        String[] newsOptions = {
+            "NoNews",
+            "Labor Market",
+            "Price Development",
+            "Production and Business Situation",
+            "Real Estate Market",
+            "Overall Economic Situation",
+            "Bank Holiday"
+        };
+        newsComboBox = new JComboBox<>(newsOptions);
+        styleComboBox(newsComboBox);
+        newsComboBox.setSelectedItem("NoNews"); // default
+        newsPanel.add(newsComboBox);
+
+        contentPanel.add(newsPanel);
+        contentPanel.add(Box.createVerticalStrut(15));
+
         // ===== EMOTIONAL STATE PANEL =====
         JPanel emotionalPanel = createStyledPanel("Emotional State (1-10)");
         emotionalPanel.setLayout(new BorderLayout(10, 0));
@@ -100,7 +122,9 @@ public class Step1 extends BaseStep {
 
         emotionalStateValueLabel = createStyledLabel("5", 16, true);
 
-        emotionalStateSlider.addChangeListener(e -> emotionalStateValueLabel.setText(String.valueOf(emotionalStateSlider.getValue())));
+        emotionalStateSlider.addChangeListener(e ->
+            emotionalStateValueLabel.setText(String.valueOf(emotionalStateSlider.getValue()))
+        );
 
         emotionalPanel.add(emotionalStateSlider, BorderLayout.CENTER);
         emotionalPanel.add(emotionalStateValueLabel, BorderLayout.EAST);
@@ -140,6 +164,7 @@ public class Step1 extends BaseStep {
         if (trade.getSession() != null && !trade.getSession().isEmpty()) {
             sessionComboBox.setSelectedItem(trade.getSession());
         }
+
 
         int es = trade.getEmotionalState();
         if (es >= 1 && es <= 10) {
